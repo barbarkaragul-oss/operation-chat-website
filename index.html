@@ -3,157 +3,653 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Operation Chat - Real-time Chat for Ingress Intel Map</title>
+    <title>Barbaros Karagülmez | Software Developer</title>
+    <meta name="description" content="Independent software developer creating useful applications and tools. Gaming utilities, browser extensions, virtual tour platforms, and web applications.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-            color: #fff;
-            min-height: 100vh;
+        
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-card: #21262d;
+            --text-primary: #f0f6fc;
+            --text-secondary: #8b949e;
+            --accent-blue: #58a6ff;
+            --accent-green: #3fb950;
+            --accent-purple: #a371f7;
+            --accent-orange: #f78166;
+            --accent-cyan: #39c5cf;
+            --border-color: #30363d;
         }
-        .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
-        header { text-align: center; padding: 60px 0; }
-        h1 { 
-            font-size: 3em; 
-            background: linear-gradient(135deg, #00bfff, #00ff7f);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+        
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo span { color: var(--accent-cyan); }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+        
+        nav a:hover { color: var(--text-primary); }
+        
+        .nav-cta {
+            background: var(--accent-green);
+            color: var(--bg-primary) !important;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        
+        .nav-cta:hover { opacity: 0.9; }
+        
+        /* Hero Section */
+        .hero {
+            padding: 160px 20px 100px;
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(63, 185, 80, 0.15);
+            color: var(--accent-green);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+            border: 1px solid rgba(63, 185, 80, 0.3);
+        }
+        
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
             margin-bottom: 20px;
         }
-        .tagline { font-size: 1.4em; color: #aaa; margin-bottom: 40px; }
-        .cta-button {
-            display: inline-block;
-            padding: 15px 40px;
-            background: linear-gradient(135deg, #00bfff, #00ff7f);
-            color: #1a1a2e;
-            text-decoration: none;
-            border-radius: 30px;
-            font-weight: bold;
-            font-size: 1.1em;
-            transition: transform 0.3s;
-        }
-        .cta-button:hover { transform: scale(1.05); }
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            margin: 60px 0;
-        }
-        .feature {
-            background: rgba(255,255,255,0.05);
-            padding: 30px;
-            border-radius: 15px;
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-        .feature h3 { color: #00ff7f; margin-bottom: 15px; font-size: 1.3em; }
-        .feature p { color: #aaa; line-height: 1.6; }
-        .pricing {
-            background: rgba(255,255,255,0.05);
-            border-radius: 20px;
-            padding: 40px;
-            text-align: center;
-            margin: 60px 0;
-            border: 2px solid #00ff7f;
-        }
-        .price { font-size: 3em; color: #00ff7f; }
-        .price span { font-size: 0.4em; color: #aaa; }
-        .pricing h2 { margin-bottom: 20px; }
-        .pricing ul { 
-            list-style: none; 
-            margin: 30px 0;
-            text-align: left;
-            max-width: 300px;
+        
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 35px;
+            max-width: 650px;
             margin-left: auto;
             margin-right: auto;
         }
-        .pricing li { 
-            padding: 10px 0; 
-            color: #ccc;
-            border-bottom: 1px solid rgba(255,255,255,0.1);
+        
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
         }
-        .pricing li:before { content: "✓ "; color: #00ff7f; }
-        footer {
-            text-align: center;
-            padding: 40px 0;
-            color: #666;
-            border-top: 1px solid rgba(255,255,255,0.1);
+        
+        .btn {
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background: var(--accent-green);
+            color: var(--bg-primary);
+        }
+        
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        
+        .btn:hover { transform: translateY(-2px); }
+        
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
             margin-top: 60px;
+            flex-wrap: wrap;
         }
-        footer a { color: #00bfff; text-decoration: none; margin: 0 15px; }
-        footer a:hover { text-decoration: underline; }
-        .free-badge {
-            display: inline-block;
-            background: rgba(0,191,255,0.2);
-            color: #00bfff;
-            padding: 5px 15px;
-            border-radius: 20px;
-            font-size: 0.9em;
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-cyan);
+        }
+        
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        
+        /* Products Section */
+        .products {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-label {
+            color: var(--accent-purple);
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 25px;
+        }
+        
+        .product-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-cyan);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        
+        .badge-live {
+            background: rgba(63, 185, 80, 0.2);
+            color: var(--accent-green);
+        }
+        
+        .badge-soon {
+            background: rgba(247, 129, 102, 0.2);
+            color: var(--accent-orange);
+        }
+        
+        .badge-new {
+            background: rgba(163, 113, 247, 0.2);
+            color: var(--accent-purple);
+        }
+        
+        .product-icon {
+            font-size: 2.5rem;
             margin-bottom: 20px;
+        }
+        
+        .product-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+        }
+        
+        .product-card p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+        
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent-green);
+            margin-bottom: 20px;
+        }
+        
+        .product-price span {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+        
+        .product-link {
+            color: var(--accent-blue);
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .product-link:hover { text-decoration: underline; }
+        
+        .product-features {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .product-features li {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .product-features li::before {
+            content: "✓";
+            color: var(--accent-green);
+            font-weight: bold;
+        }
+        
+        /* Live Example Badge */
+        .live-example {
+            background: linear-gradient(135deg, rgba(57, 197, 207, 0.1), rgba(163, 113, 247, 0.1));
+            border: 1px solid rgba(57, 197, 207, 0.3);
+            border-radius: 10px;
+            padding: 12px 15px;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .live-example-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--accent-green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        
+        .live-example-text {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        .live-example-text a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+        
+        .live-example-text a:hover { text-decoration: underline; }
+        
+        /* About Section */
+        .about {
+            padding: 100px 20px;
+            background: var(--bg-secondary);
+        }
+        
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        
+        .about-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+        }
+        
+        .about-text h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+        
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        .skill {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+        
+        /* CTA Section */
+        .cta {
+            padding: 100px 20px;
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .cta h2 {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+        
+        .cta p {
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 40px 20px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .footer-links a:hover { color: var(--text-primary); }
+        
+        .footer-copy {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul { display: none; }
+            
+            .hero h1 { font-size: 2.2rem; }
+            
+            .hero p { font-size: 1.1rem; }
+            
+            .stats { gap: 30px; }
+            
+            .about-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .about-avatar { margin: 0 auto; }
+            
+            .skills { justify-content: center; }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header>
-            <h1>💬 Operation Chat</h1>
-            <p class="tagline">Real-time Chat for Ingress Intel Map</p>
-            <a href="https://chrome.google.com/webstore" class="cta-button">Download for Chrome</a>
-        </header>
-
-        <div class="features">
-            <div class="feature">
-                <h3>🌐 Global Chat</h3>
-                <p>Connect with Ingress agents from around the world. Share strategies, coordinate operations, and make new friends.</p>
-            </div>
-            <div class="feature">
-                <h3>🏴 Faction Chat</h3>
-                <p>Private channel for your team. Whether you're Resistance or Enlightened, coordinate securely with your faction.</p>
-            </div>
-            <div class="feature">
-                <h3>👤 Private Messages</h3>
-                <p>One-on-one conversations with any agent. Plan operations or just chat privately.</p>
-            </div>
-            <div class="feature">
-                <h3>🎨 11 Themes</h3>
-                <p>Customize your experience with beautiful themes including Dark, Light, Resistance Blue, Enlightened Green, and more.</p>
-            </div>
-            <div class="feature">
-                <h3>😊 Emoji Picker</h3>
-                <p>Express yourself with a full emoji picker. Make your messages more fun and engaging.</p>
-            </div>
-            <div class="feature">
-                <h3>🔔 Notifications</h3>
-                <p>Never miss a message with sound notifications and visual alerts.</p>
-            </div>
-        </div>
-
-        <div class="pricing" id="pricing">
-            <span class="free-badge">Free features available</span>
-            <h2>Premium Subscription</h2>
-            <div class="price">$3.99 <span>/month</span></div>
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">
+                <span>⚡</span> barbaros.dev
+            </a>
             <ul>
-                <li>Unlimited private messages</li>
-                <li>All 11 premium themes</li>
-                <li>Priority support</li>
-                <li>Custom emoji reactions</li>
-                <li>Ad-free experience</li>
-                <li>Early access to new features</li>
+                <li><a href="#products">Products</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
             </ul>
-            <a href="#" class="cta-button">Get Premium</a>
+            <a href="panogallery.html" class="btn nav-cta">Try PanoGallery</a>
         </div>
+    </nav>
 
-        <footer>
-            <p>© 2024 Operation Chat. All Rights Reserved.</p>
-            <p style="margin-top: 20px;">
-                <a href="terms.html">Terms of Service</a>
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <span class="hero-badge">🚀 Available for new projects</span>
+            <h1>Building Digital Tools That Make a Difference</h1>
+            <p>Independent software developer passionate about creating useful applications and tools. Focused on virtual tour platforms, gaming utilities, and browser extensions.</p>
+            <div class="hero-buttons">
+                <a href="#products" class="btn btn-primary">View Products →</a>
+                <a href="contact.html" class="btn btn-secondary">Get in Touch</a>
+            </div>
+            
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">4+</div>
+                    <div class="stat-label">Products</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">🌍</div>
+                    <div class="stat-label">Serving Users Globally</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section class="products" id="products">
+            <div class="section-header">
+                <div class="section-label">// Products</div>
+                <h2>What I'm Building</h2>
+                <p>Tools and applications designed to enhance your experience and boost productivity.</p>
+            </div>
+            
+            <div class="products-grid">
+                <!-- PanoGallery - Featured -->
+                <div class="product-card" style="border-color: var(--accent-cyan);">
+                    <span class="product-badge badge-new">✨ New</span>
+                    <div class="product-icon">🖼️</div>
+                    <h3>PanoGallery</h3>
+                    <p>AI-powered 360° virtual tour platform. Create stunning virtual tours in minutes with intelligent features and multilingual support.</p>
+                    <div class="product-price">From $12 <span>/month</span></div>
+                    <a href="panogallery.html" class="product-link">Learn More →</a>
+                    
+                    <ul class="product-features">
+                        <li>AI Tour Guide chatbot</li>
+                        <li>5 languages supported</li>
+                        <li>Animated hotspots</li>
+                        <li>Mobile responsive</li>
+                    </ul>
+                    
+                    <div class="live-example">
+                        <div class="live-example-dot"></div>
+                        <div class="live-example-text">
+                            Powering <a href="https://tekirdag360.com" target="_blank">Tekirdağ360</a> — 100+ tours since 2015
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Operation Chat -->
+                <div class="product-card">
+                    <span class="product-badge badge-live">Live</span>
+                    <div class="product-icon">💬</div>
+                    <h3>Operation Chat</h3>
+                    <p>Real-time chat application for Ingress Intel Map. Connect with agents worldwide, coordinate operations, and communicate securely.</p>
+                    <div class="product-price">$3.99 <span>/month</span></div>
+                    <a href="operation-chat.html" class="product-link">Learn More →</a>
+                    
+                    <ul class="product-features">
+                        <li>Global & Faction chat</li>
+                        <li>Private messages</li>
+                        <li>11 premium themes</li>
+                    </ul>
+                </div>
+                
+                <!-- Tactical Intel -->
+                <div class="product-card">
+                    <span class="product-badge badge-soon">Coming Soon</span>
+                    <div class="product-icon">🎯</div>
+                    <h3>Tactical Intel</h3>
+                    <p>Advanced Chrome extension for Ingress Intel Map. Enhanced portal analysis, team detection, and tactical insights.</p>
+                    <div class="product-price">$4.99 <span>/month</span></div>
+                    <span class="product-link" style="opacity: 0.5;">Coming Soon</span>
+                    
+                    <ul class="product-features">
+                        <li>Portal analysis</li>
+                        <li>Resonator monitoring</li>
+                        <li>Team detection</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="about-content">
+                <div class="about-avatar">👨‍💻</div>
+                <div class="about-text">
+                    <h2>About Me</h2>
+                    <p>Hi, I'm Barbaros Karagülmez — an independent software developer based in Turkey with over 10 years of experience in web development and digital solutions.</p>
+                    <p>I specialize in creating useful tools and applications, with a particular focus on 360° virtual tour platforms, browser extensions, and gaming utilities. My goal is to build software that genuinely helps people.</p>
+                    <p>When I'm not coding, you might find me exploring virtual worlds in Ingress or working on panoramic photography projects.</p>
+                    
+                    <div class="skills">
+                        <span class="skill">JavaScript</span>
+                        <span class="skill">Node.js</span>
+                        <span class="skill">360° VR</span>
+                        <span class="skill">Chrome Extensions</span>
+                        <span class="skill">AI Integration</span>
+                        <span class="skill">Web Apps</span>
+                        <span class="skill">Krpano</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <h2>Ready to Get Started?</h2>
+            <p>Check out my products or get in touch if you have questions about any of my tools.</p>
+            <div class="cta-buttons">
+                <a href="panogallery.html" class="btn btn-primary">Try PanoGallery</a>
+                <a href="contact.html" class="btn btn-secondary">Contact Me</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
                 <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
                 <a href="refund.html">Refund Policy</a>
-            </p>
-            <p style="margin-top: 20px; color: #444;">
-                Made by agents, for agents. 💚💙
-            </p>
-        </footer>
-    </div>
+                <a href="contact.html">Contact</a>
+            </div>
+            <div class="footer-copy">
+                © 2024 Barbaros Karagülmez. All rights reserved.
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | barbaros.dev</title>
+    <meta name="description" content="Get in touch with Barbaros Karagülmez for questions about products or project inquiries.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --text-primary: #f0f6fc;
+            --text-secondary: #8b949e;
+            --accent-cyan: #39c5cf;
+            --accent-green: #3fb950;
+            --border-color: #30363d;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        nav {
+            background: rgba(13, 17, 23, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 15px 20px;
+        }
+        
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+        
+        .logo span { color: var(--accent-cyan); }
+        
+        main {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 80px 20px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+        }
+        
+        .contact-methods {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .contact-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.2s;
+        }
+        
+        .contact-card:hover {
+            border-color: var(--accent-cyan);
+        }
+        
+        .contact-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .contact-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+        
+        .contact-card a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+        }
+        
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+        
+        footer {
+            background: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 30px 20px;
+            margin-top: 80px;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+        
+        .footer-copy {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+        
+        @media (max-width: 768px) {
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" class="logo"><span>⚡</span> barbaros.dev</a>
+        </div>
+    </nav>
+
+    <main>
+        <h1>Get in Touch</h1>
+        <p class="subtitle">Have a question about my products or want to discuss a project? I'd love to hear from you.</p>
+        
+        <div class="contact-methods">
+            <div class="contact-card">
+                <h3>📧 Email</h3>
+                <p>Best for detailed inquiries and project discussions.</p>
+                <p style="margin-top:10px;"><a href="mailto:barbarkaragul@gmail.com">barbarkaragul@gmail.com</a></p>
+            </div>
+            
+            <div class="contact-card">
+                <h3>🌐 Website</h3>
+                <p>Check out my projects and products.</p>
+                <p style="margin-top:10px;"><a href="https://barbaros.dev">barbaros.dev</a></p>
+            </div>
+            
+            <div class="contact-card">
+                <h3>🖼️ Tekirdağ360</h3>
+                <p>See PanoGallery in action with 100+ virtual tours.</p>
+                <p style="margin-top:10px;"><a href="https://tekirdag360.com" target="_blank">tekirdag360.com</a></p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="terms.html">Terms of Service</a>
+                <a href="refund.html">Refund Policy</a>
+            </div>
+            <div class="footer-copy">© 2024 Barbaros Karagülmez</div>
+        </div>
+    </footer>
+</body>
+</html>
